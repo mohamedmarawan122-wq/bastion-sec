@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BASTION (concept security)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Archivo:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060505;--ink:#e9e2d4;--ac:#d4a04f;--red:#ff4d3d;--dim:#8d8677}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Mono',monospace;overflow-x:hidden}
+nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;mix-blend-mode:difference}
+nav .logo{font-family:Archivo;font-weight:900;font-size:18px;letter-spacing:.1em}
+nav button{background:none;border:1px solid #ffffff55;color:#fff;font:inherit;font-size:11px;letter-spacing:.2em;padding:9px 16px;cursor:pointer;text-transform:uppercase}
+.hero{position:relative;height:100svh;overflow:hidden}
+.hero .dune{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.75) contrast(1.05)}
+#rain{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.85}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#06050599,#06050511 45%,#060505)}
+.hero .mid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;z-index:3}
+.kick{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--ac)}
+h1{font-family:Archivo;font-weight:900;font-size:clamp(44px,7.4vw,124px);line-height:.95;text-transform:uppercase;margin:16px 0 20px;max-width:14ch}
+h1 span{color:var(--ac)}
+.hero .sub2{color:#d9d2c2;font-size:13.5px;max-width:460px;line-height:1.7}
+.breach{margin-top:30px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.breach button{background:var(--ac);border:0;color:#17100a;font:inherit;font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:13px 24px;cursor:pointer}
+.breach .stat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.breach .stat b{color:#7dd87d;font-weight:600}
+body.under .breach .stat b{color:var(--red)}
+.threat{position:absolute;top:18svh;right:6vw;z-index:4;border:1px solid var(--red);color:var(--red);font-size:11px;letter-spacing:.3em;text-transform:uppercase;padding:12px 18px;opacity:0;transform:translateY(-8px);transition:.4s;background:#060505cc}
+.threat.on{opacity:1;transform:none;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.strip{border-block:1px solid #ffffff14;padding:13px 0;overflow:hidden;white-space:nowrap}
+.strip div{display:inline-block;animation:mq 24s linear infinite;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8d8677}
+.strip span{margin:0 26px}.strip i{color:var(--ac);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 6vw;max-width:1200px;margin:0 auto}
+h2{font-family:Archivo;font-weight:900;font-size:clamp(30px,4.4vw,58px);text-transform:uppercase;line-height:1;margin-bottom:14px}
+h2 span{color:var(--ac)}
+.sub{color:var(--dim);font-size:13px;max-width:540px;line-height:1.7}
+.caps{margin-top:52px;border-top:1px solid #ffffff14}
+.cap{display:grid;grid-template-columns:90px 1fr 1.2fr;gap:22px;padding:26px 4px;border-bottom:1px solid #ffffff14;align-items:baseline;transition:background .3s,padding .3s;cursor:default}
+.cap:hover{background:#d4a04f0d;padding-left:16px}
+.cap .n{color:var(--ac);font-size:13px}
+.cap .t{font-family:Archivo;font-weight:800;font-size:clamp(18px,2.4vw,28px);text-transform:uppercase}
+.cap .d{color:var(--dim);font-size:12px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+.stat2{border:1px solid #ffffff14;border-radius:4px;padding:22px 18px}
+.stat2 b{font-family:Archivo;font-weight:900;font-size:clamp(24px,3vw,40px);color:var(--ac);display:block}
+.stat2 span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);display:block;margin-top:8px;line-height:1.7}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.panel{border:1px solid #ffffff1a;padding:36px 32px;background:#0a0908}
+.panel h3{font-family:Archivo;font-weight:900;font-size:22px;text-transform:uppercase}
+.panel .note{font-size:10.5px;color:var(--ac);letter-spacing:.08em;text-transform:uppercase;line-height:1.8;margin:10px 0 18px}
+.panel label{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin:14px 0 7px}
+.panel input{width:100%;background:#060505;border:1px solid #ffffff22;color:var(--ink);font:inherit;font-size:13px;padding:12px 13px;outline:none}
+.panel input:focus{border-color:var(--ac)}
+.panel .go{width:100%;margin-top:22px;background:var(--ac);color:#17100a;border:0;font:inherit;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:11px;padding:15px;cursor:pointer}
+.done{text-align:center;padding:12px 0}
+.done .big{font-family:Archivo;font-weight:900;font-size:26px;text-transform:uppercase}
+.done p{color:var(--dim);font-size:12px;margin-top:12px;line-height:1.7}
+footer{border-top:1px solid #ffffff12;padding:34px 6vw;display:flex;justify-content:space-between;color:var(--dim);font-size:10px;letter-spacing:.2em;text-transform:uppercase;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.cap{grid-template-columns:1fr;gap:6px}.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="logo">BASTION_</div><button onclick="document.getElementById('access').scrollIntoView({behavior:'smooth'})">Request access</button></nav>
+<header class="hero">
+<img class="dune" src="https://images.pexels.com/photos/13620627/pexels-photo-13620627.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Dark dunes">
+<canvas id="rain"></canvas>
+<div class="threat" id="threat">Threat blocked</div>
+<div class="mid">
+<div class="kick">Concept security platform · design study</div>
+<h1>Built to<br>stay <span>ahead.</span></h1>
+<p class="sub2">A demo landing page for a fictional security product. The code rain is live canvas; run the breach drill. Nothing here is a real service.</p>
+<div class="breach">
+<button id="drill">Run breach drill</button>
+<div class="stat">Status: <b id="stat">All systems nominal</b></div>
+</div>
+</div>
+</header>
+<div class="strip"><div id="mq"></div></div>
+<section>
+<h2>Layers, <span>not walls.</span></h2>
+<p class="sub">Fictional capabilities for a fictional platform. Copy is illustrative and no real protection is offered.</p>
+<div class="caps">
+<div class="cap"><span class="n">/01</span><span class="t">Watch</span><span class="d">Illustrative continuous monitoring concept. No real systems are monitored.</span></div>
+<div class="cap"><span class="n">/02</span><span class="t">Harden</span><span class="d">Concept configuration guidance, invented for this demo.</span></div>
+<div class="cap"><span class="n">/03</span><span class="t">Respond</span><span class="d">Illustrative incident workflow. The drill above simulates it visually.</span></div>
+</div>
+</section>
+<section>
+<h2>Numbers <span>(made up).</span></h2>
+<div class="stats">
+<div class="stat2"><b>0</b><span>Real customers - concept only</span></div>
+<div class="stat2"><b>24/7</b><span>Illustrative coverage claim</span></div>
+<div class="stat2"><b>99.9%</b><span>Made-up uptime figure</span></div>
+<div class="stat2"><b>Demo</b><span>Not a real service</span></div>
+</div>
+</section>
+<section class="split" id="access">
+<div>
+<h2>Request <span>access.</span></h2>
+<p class="sub">A working signup interaction, simulated end to end. Use made-up details: nothing is saved, sent or provisioned.</p>
+</div>
+<div class="panel" id="panel">
+<h3>Early access</h3>
+<div class="note">Demo signup. Made-up details only - nothing is saved or sent.</div>
+<form id="form">
+<label>Name</label><input autocomplete="off" placeholder="Made-up name">
+<label>Email</label><input autocomplete="off" placeholder="made-up@example.com">
+<button class="go" type="submit">Request (demo)</button>
+</form>
+</div>
+</section>
+<footer><span>BASTION - concept security</span><span>Design study / demo</span><span>No real product</span></footer>
+<script>
+/* matrix rain over dunes */
+const cv=document.getElementById('rain'),cx=cv.getContext('2d');
+let W,H,cols,drops;
+const CH='アカサタナハマヤラワ0123456789ABCDEF<>/\\|=+*';
+function siz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+cols=Math.floor(W/18);drops=Array.from({length:cols},()=>Math.random()*-H/18)}
+siz();addEventListener('resize',siz);
+let threat=false,mx=-999;
+addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left});
+(function loop(){
+cx.fillStyle='rgba(6,5,5,0.14)';cx.fillRect(0,0,W,H);
+cx.font='15px "IBM Plex Mono",monospace';
+for(let i=0;i<cols;i++){
+const x=i*18,y=drops[i]*18;
+const ch=CH[Math.random()*CH.length|0];
+const near=Math.abs(x-mx)<70;
+cx.fillStyle=threat?(Math.random()<.15?'#ff4d3d':'#a33a3088'):(near?'#f0d9a8':(Math.random()<.06?'#e9e2d4':'#d4a04f66'));
+cx.fillText(ch,x,y);
+if(y>H&&Math.random()>.975)drops[i]=0;
+drops[i]+=threat?1.6:0.9;}
+requestAnimationFrame(loop)})();
+/* breach drill */
+const drill=document.getElementById('drill'),stat=document.getElementById('stat'),th=document.getElementById('threat');
+let busy=false;
+drill.onclick=()=>{if(busy)return;busy=true;
+threat=true;document.body.classList.add('under');
+stat.textContent='Breach attempt detected';drill.textContent='Drill running...';
+setTimeout(()=>{th.classList.add('on');stat.textContent='Blocking...'},1600);
+setTimeout(()=>{threat=false;document.body.classList.remove('under');th.classList.remove('on');
+stat.textContent='All systems nominal';drill.textContent='Run breach drill';busy=false},5200)};
+/* marquee */
+document.getElementById('mq').innerHTML=('<span>BASTION</span><i>·</i><span>CONCEPT SECURITY</span><i>·</i><span>BUILT TO STAY AHEAD</span><i>·</i><span>DEMO ONLY</span><i>·</i>').repeat(4);
+/* signup */
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+document.getElementById('panel').innerHTML=`<div class="done"><div class="big">Request logged.</div><p>This was a demo signup for a fictional product. Nothing was saved, sent or provisioned.</p></div>`};
+</script></body></html>
